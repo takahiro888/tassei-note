@@ -19,6 +19,17 @@
 
 フェーズの完了時に `phase-1`、`phase-2` のタグを付け、差分を追えるようにします。
 
+## 技術（フェーズ1）
+
+| 用途 | 技術 | 選んだ理由 |
+|---|---|---|
+| 画面と BFF | Next.js、TypeScript | 1つのアプリで、画面とサーバー側の処理を作れる |
+| DB | PostgreSQL（本番は Neon、開発とテストは Docker） | 一意制約やトランザクションでデータを守れる。Neon は費用を抑えられ、他の PostgreSQL にも移しやすい |
+| DB 操作 | Drizzle | 型を使って SQL に近い形で書ける |
+| 認証 | Better Auth（Google ログイン） | サーバー側でログインを確認しやすい |
+| 公開先 | Google Cloud Run | Docker で動くので、他の環境にも移しやすい。フェーズ2の API も同じ場所に置ける |
+| CI | GitHub Actions | PR ごとにテストを回す |
+
 ## 設計書
 
 1. [要件定義](docs/global_design/01_requirements.md)
