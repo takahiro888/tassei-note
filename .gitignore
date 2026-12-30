@@ -1,0 +1,15 @@
+node_modules/
+.next/
+dist/
+coverage/
+playwright-report/
+test-results/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# 秘密の値はコミットしない
+.env
+.env.*
+!.env.example
