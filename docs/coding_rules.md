@@ -24,7 +24,7 @@ frontend/src/
    └─ client/      DB や外部サービスへの接続
 ```
 
-`features/` と、`bff/` の `client/` 以外は、中をドメインごとに分ける。
+`features/` の中と、`bff/` の各層（`client/` を除く）の中は、ドメインごとに分ける。
 
 ### 呼び出しの向き
 
@@ -34,6 +34,7 @@ app → features → bff/handler → service → repository → DB
 ```
 
 - `bff/` の外から呼んでよいのは `handler` だけ。DTO の型の参照はよい。`service` や `repository` を直接呼ぶと、認証や入力の確認を飛ばしてしまう
+- 例外は `app/api/auth/` だけ。認証ライブラリの受け口なので、`bff/client/` を呼んでよい
 - `domain` は、Next.js、Drizzle、React などを読み込まない
 - `features` 同士は、できるだけ直接参照しない。共通のものは `shared` に移す
 
@@ -153,6 +154,7 @@ app → features → bff/handler → service → repository → DB
 - `main` に直接 push せず、ブランチを作って PR を出す。`docs/` だけの小さな修正は除く
 - 1つの PR は1つの関心だけにし、`main` が常に動く状態を保つ
 - 大きな機能は、DB → ドメイン → BFF → 画面の順に分ける
+- PR はコミットをまとめず（squash せず）にマージする。1つずつの流れを後から追えるようにするため
 - コミットは `種類: 内容` の形にする。種類は `feat`、`fix`、`refactor`、`test`、`docs`、`chore`
 - PR には、何を変えたか、なぜその方法にしたか、どう確かめたかを書く
 - CI は、lint → 型チェック → テスト → ビルド → E2E の順で動かす
