@@ -41,3 +41,5 @@
 7. [API設計](docs/global_design/07_api_design.md)
 
 バックエンドの移行計画（08）は、フェーズ2で追加します。
+
+実装の決まりは[コーディングルール](docs/coding_rules.md)にまとめています。
